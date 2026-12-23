@@ -19,6 +19,7 @@ const (
 	Gray   = "\033[37m"
 	Bold   = "\033[1m"
 	Italic = "\033[3m"
+	Orange = "\033[38;5;208m"
 
 	driveLabel      = "VK DATA"
 	driveMountPoint = "/media/veikko/VK DATA"
@@ -46,12 +47,12 @@ const usage = Bold + "walks" + Reset + ` - walking tracker
 
 ` + Bold + "Commands:" + Reset + `
 
-  ` + Cyan + "add, a" + Reset + `            add a new walk
+  ` + Cyan + "add, a, log" + Reset + `       add a new walk
   ` + Cyan + "update, u <id>" + Reset + `    edit the walk with this ID
   ` + Cyan + "delete, d <id>" + Reset + `    delete the walk with this ID
   ` + Cyan + "undo" + Reset + `              remove the last walk
-  ` + Cyan + "list, l" + Reset + `           show the last 10 walks
-  ` + Cyan + "help" + Reset + `              show this message
+  ` + Cyan + "reset-ids" + Reset + `         renumber all walks from 1
+  ` + Cyan + "help, -h, --help" + Reset + `  show this message
 
 Run without a command to show the report.
 
@@ -75,7 +76,7 @@ func main() {
 	var err error
 	if len(os.Args) >= 2 {
 		switch os.Args[1] {
-		case "a", "add":
+		case "a", "add", "log":
 			err = w.Add()
 		case "u", "update":
 			err = w.Update(os.Args[2])
@@ -83,6 +84,8 @@ func main() {
 			err = w.Delete(os.Args[2])
 		case "undo":
 			err = w.Undo()
+		case "reset-ids":
+			w.ResetIDs()
 		default:
 			fmt.Printf("%serror: unknown command: %s%s\n\n", Red, os.Args[1], Reset)
 			fmt.Print(usage)

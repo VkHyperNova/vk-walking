@@ -137,6 +137,12 @@ func (w *Walks) Undo() error {
 	return nil
 }
 
+func (w *Walks) ResetIDs() {
+	for i := range w.Walks {
+		w.Walks[i].Id = i + 1
+	}
+}
+
 /* Helper Functions */
 
 func (w *Walks) nextID() int {
